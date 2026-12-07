@@ -269,6 +269,8 @@
                             <waitUntil>published</waitUntil>
                             <autoPublish>true</autoPublish>
                             <checksums>required</checksums>
+							<!-- Hardcoded as in case of multi-module project; all modules are aggregated into single deployment and name may be confusing -->
+                            <deploymentName>spring-data-hazelcast</deploymentName>
                         </configuration>
                     </plugin>
                 </plugins>
