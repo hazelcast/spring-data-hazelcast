@@ -11,7 +11,7 @@ jobs:
       versions: ${{ steps.versions.outputs.versions }}
     steps:
       - id: get-maintenance-versions
-        uses: hazelcast/hazelcast/.github/actions/get-supported-maintenance-versions@master
+        uses: hazelcast/mono-actions/get-supported-maintenance-versions@main
       - id: versions
         run: |
           echo "versions=$(jq --compact-output 'map(. | tostring + ".0")' <<< '${{ steps.get-maintenance-versions.outputs.versions }}')" >> ${GITHUB_OUTPUT}
@@ -42,4 +42,3 @@ jobs:
 
       - name: Build with Maven
         run: ./mvnw -Dhazelcast.version=${{ matrix.hazelcast }} package
-
